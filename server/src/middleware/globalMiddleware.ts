@@ -49,13 +49,24 @@ export function applyGlobalMiddleware(
     : null;
 
   let corsOrigin: cors.CorsOptions['origin'];
-  if (allowedOrigins) {
+  // ALLOWED_ORIGINS=* means "reflect any Origin" (handy for IP:port / multi-host
+  // self-hosting). A literal includes("*") check would reject every real origin
+  // and surface as HTTP 500 on static assets when the browser sends Origin.
+  if (allowedOrigins?.includes('*')) {
+    corsOrigin = true;
+  } else if (allowedOrigins) {
     corsOrigin = (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
       if (!origin || allowedOrigins.includes(origin)) callback(null, true);
       else callback(new Error('Not allowed by CORS'));
     };
   } else if (process.env.NODE_ENV?.toLowerCase() === 'production') {
-    corsOrigin = false;
+    // Same-origin only: browser may still send Origin on module scripts; allow
+    // the configured public APP_URL so plain-HTTP IP deploys keep working.
+    const appUrl = (process.env.APP_URL || '').replace(/\/$/, '');
+    corsOrigin = (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
+      if (!origin || (appUrl && origin === appUrl)) callback(null, true);
+      else callback(new Error('Not allowed by CORS'));
+    };
   } else {
     corsOrigin = true;
   }
