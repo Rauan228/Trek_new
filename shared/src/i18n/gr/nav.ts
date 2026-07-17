@@ -17,5 +17,6 @@ const nav: TranslationStrings = {
   'nav.bottomLogout': 'Αποσύνδεση',
   'nav.bottomAdminBadge': 'Διαχειριστής',
   'nav.help': 'Help',
+  'nav.hotels': 'Ξενοδοχεία',
 };
 export default nav;

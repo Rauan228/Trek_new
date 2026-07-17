@@ -17,5 +17,6 @@ const nav: TranslationStrings = {
   'nav.bottomLogout': '로그아웃',
   'nav.bottomAdminBadge': '관리자',
   'nav.help': 'Help',
+  'nav.hotels': '호텔',
 };
 export default nav;

@@ -109,7 +109,7 @@ export function updateJwtSecret(newSecret: string): void {
 
 // DEFAULT_LANGUAGE sets the language shown on the login page before the user
 // selects one. Only applies when the user has no saved language preference.
-const rawDefaultLang = process.env.DEFAULT_LANGUAGE?.toLowerCase() || 'en';
+const rawDefaultLang = process.env.DEFAULT_LANGUAGE?.toLowerCase() || 'ru';
 if (!SUPPORTED_LANG_CODES.includes(rawDefaultLang)) {
   console.warn(
     `DEFAULT_LANGUAGE="${rawDefaultLang}" is not supported. Falling back to "en". Supported: ${SUPPORTED_LANG_CODES.join(', ')}`,

@@ -51,17 +51,17 @@ const common: TranslationStrings = {
   'common.justNow': 'только что',
   'common.hoursAgo': '{count} ч назад',
   'common.daysAgo': '{count} д назад',
-  'common.datepicker.prevMonth': 'Previous month', // en-fallback
-  'common.datepicker.nextMonth': 'Next month', // en-fallback
-  'common.datepicker.prevYear': 'Previous year', // en-fallback
-  'common.datepicker.nextYear': 'Next year', // en-fallback
-  'common.datepicker.prevYears': 'Previous years', // en-fallback
-  'common.datepicker.nextYears': 'Next years', // en-fallback
-  'common.datepicker.selectMonth': 'Select month', // en-fallback
-  'common.datepicker.selectYear': 'Select year', // en-fallback
-  'common.datepicker.enterManually': 'Enter date manually', // en-fallback
-  'common.datepicker.typeDate': 'Type a date', // en-fallback
-  'common.datepicker.dialog': 'Date picker', // en-fallback
-  'common.datepicker.clearDate': 'Clear date', // en-fallback
+  'common.datepicker.prevMonth': 'Предыдущий месяц', // en-fallback
+  'common.datepicker.nextMonth': 'Следующий месяц', // en-fallback
+  'common.datepicker.prevYear': 'Предыдущий год', // en-fallback
+  'common.datepicker.nextYear': 'Следующий год', // en-fallback
+  'common.datepicker.prevYears': 'Предыдущие годы', // en-fallback
+  'common.datepicker.nextYears': 'Следующие годы', // en-fallback
+  'common.datepicker.selectMonth': 'Выбрать месяц', // en-fallback
+  'common.datepicker.selectYear': 'Выбрать год', // en-fallback
+  'common.datepicker.enterManually': 'Ввести дату вручную', // en-fallback
+  'common.datepicker.typeDate': 'Введите дату', // en-fallback
+  'common.datepicker.dialog': 'Выбор даты', // en-fallback
+  'common.datepicker.clearDate': 'Очистить дату', // en-fallback
 };
 export default common;

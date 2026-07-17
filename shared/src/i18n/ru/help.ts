@@ -2,12 +2,12 @@ import type { TranslationStrings } from '../types';
 
 // English fallback until 'ru' is translated.
 const help: TranslationStrings = {
-  'help.title': 'Help & Docs',
-  'help.search': 'Search docs…',
-  'help.contents': 'Contents',
-  'help.noResults': 'No matching pages.',
+  'help.title': 'Справка и документация',
+  'help.search': 'Поиск по документации…',
+  'help.contents': 'Содержание',
+  'help.noResults': 'Страницы не найдены.',
   'help.errorTitle': "Couldn't load this page",
-  'help.errorBody': 'The help content is fetched from the TREK wiki. Check your connection and try again.',
+  'help.errorBody': 'Справка загружается из wiki TREK. Проверьте соединение и попробуйте снова.',
 };
 
 export default help;

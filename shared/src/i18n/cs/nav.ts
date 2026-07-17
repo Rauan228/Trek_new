@@ -17,5 +17,6 @@ const nav: TranslationStrings = {
   'nav.bottomLogout': 'Odhlásit se',
   'nav.bottomAdminBadge': 'Správce',
   'nav.help': 'Help',
+  'nav.hotels': 'Hotely',
 };
 export default nav;

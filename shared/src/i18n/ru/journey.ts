@@ -222,10 +222,10 @@ const journey: TranslationStrings = {
   'journey.picker.noAlbums': 'Альбомы не найдены',
   'journey.picker.selectDate': 'Выберите дату',
   'journey.picker.search': 'Поиск',
-  'journey.detail.journeyTab': 'Journey', // en-fallback
-  'journey.contributors.remove': 'Remove contributor', // en-fallback
-  'journey.contributors.removeConfirm': 'Remove {username} from this journey?', // en-fallback
-  'journey.contributors.removed': 'Contributor removed', // en-fallback
-  'journey.contributors.removeFailed': 'Failed to remove contributor', // en-fallback
+  'journey.detail.journeyTab': 'Путешествие', // en-fallback
+  'journey.contributors.remove': 'Убрать участника', // en-fallback
+  'journey.contributors.removeConfirm': 'Убрать {username} из этого путешествия?', // en-fallback
+  'journey.contributors.removed': 'Участник убран', // en-fallback
+  'journey.contributors.removeFailed': 'Не удалось убрать участника', // en-fallback
 };
 export default journey;

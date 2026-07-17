@@ -165,21 +165,26 @@ export function useLogin() {
 
   // Language detection chain (runs once on mount, only if user has no saved preference):
   // 1. localStorage → already in store initial state, skip
-  // 2. Browser/OS language (navigator.languages)
-  // 3. Server default (DEFAULT_LANGUAGE env var)
-  // 4. 'en' → hardcoded fallback already in store
+  // 2. Server default (DEFAULT_LANGUAGE env var) — preferred for this fork (RU)
+  // 3. Browser/OS language (navigator.languages)
+  // 4. 'ru' → store default
   useEffect(() => {
     if (hasStoredLanguage()) return
 
-    const detected = detectBrowserLanguage()
-    if (detected) {
-      setLanguageTransient(detected)
-      return
-    }
-
     configApi.getPublicConfig()
-      .then(({ defaultLanguage }) => { if (defaultLanguage) setLanguageTransient(defaultLanguage) })
-      .catch((err) => console.warn('Failed to fetch default language config:', err))
+      .then(({ defaultLanguage }) => {
+        if (defaultLanguage) {
+          setLanguageTransient(defaultLanguage)
+          return
+        }
+        const detected = detectBrowserLanguage()
+        if (detected) setLanguageTransient(detected)
+      })
+      .catch((err) => {
+        console.warn('Failed to fetch default language config:', err)
+        const detected = detectBrowserLanguage()
+        if (detected) setLanguageTransient(detected)
+      })
   }, [setLanguageTransient])
 
   useEffect(() => {

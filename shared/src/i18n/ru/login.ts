@@ -88,7 +88,7 @@ const login: TranslationStrings = {
   'login.passkey.failed': 'Не удалось войти с помощью passkey. Попробуйте ещё раз.',
   'login.insecureCookie.title': "Login won't stick over HTTP",
   'login.insecureCookie.body':
-    'You’re connecting over plain HTTP, so your browser drops TREK’s secure session cookie — the next request fails with "Access token required". Fix: use HTTPS, or for a home-lab set COOKIE_SECURE=false.',
-  'login.insecureCookie.link': 'Open the Troubleshooting guide',
+    'Вы подключаетесь по обычному HTTP, поэтому браузер сбрасывает secure-cookie сессии TREK — следующий запрос падает с «Access token required». Решение: HTTPS или COOKIE_SECURE=false для домашней сети.',
+  'login.insecureCookie.link': 'Открыть руководство по устранению неполадок',
 };
 export default login;

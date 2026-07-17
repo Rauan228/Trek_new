@@ -69,7 +69,7 @@ export default function BottomNav() {
 
   const items: NavItem[] = [
     { to: '/dashboard', label: t('nav.myTrips'), icon: LayoutGrid },
-    { to: '/hotels', label: 'Отели', icon: Hotel },
+    { to: '/hotels', label: t('nav.hotels'), icon: Hotel },
     ...globalAddons.flatMap(addon => {
       const nav = ADDON_NAV[addon.id]
       return nav ? [{ to: `/${addon.id}`, label: t(nav.labelKey), icon: nav.icon }] : []

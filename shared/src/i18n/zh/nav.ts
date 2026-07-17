@@ -17,5 +17,6 @@ const nav: TranslationStrings = {
   'nav.bottomLogout': '退出登录',
   'nav.bottomAdminBadge': '管理员',
   'nav.help': '帮助',
+  'nav.hotels': '酒店',
 };
 export default nav;

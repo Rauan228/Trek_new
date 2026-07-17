@@ -17,5 +17,6 @@ const nav: TranslationStrings = {
   'nav.bottomLogout': 'Đăng xuất',
   'nav.bottomAdminBadge': 'Quản trị viên',
   'nav.help': 'Trợ giúp',
+  'nav.hotels': 'Khách sạn',
 };
 export default nav;

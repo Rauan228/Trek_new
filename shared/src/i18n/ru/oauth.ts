@@ -11,7 +11,7 @@ const oauth: TranslationStrings = {
   'oauth.scope.group.collab': 'Сотрудничество',
   'oauth.scope.group.notifications': 'Уведомления',
   'oauth.scope.group.vacay': 'Отпуск',
-  'oauth.scope.group.geo': 'Geo',
+  'oauth.scope.group.geo': 'Гео',
   'oauth.scope.group.weather': 'Погода',
   'oauth.scope.group.journey': 'Путешествия',
   'oauth.scope.trips:read.label': 'Просмотр поездок и маршрутов',
@@ -69,24 +69,24 @@ const oauth: TranslationStrings = {
   'oauth.scope.journey:write.description': 'Создание, обновление и удаление путешествий и их записей',
   'oauth.scope.journey:share.label': 'Управление ссылками на путешествия',
   'oauth.scope.journey:share.description': 'Создание, обновление и отзыв публичных ссылок для путешествий',
-  'oauth.authorize.authorizing': 'Authorizing…', // en-fallback
-  'oauth.authorize.loading': 'Loading…', // en-fallback
-  'oauth.authorize.errorTitle': 'Authorization Error', // en-fallback
-  'oauth.authorize.loginTitle': 'Sign in to continue', // en-fallback
-  'oauth.authorize.loginDescription': '{client} wants access to your TREK account. Please sign in first.', // en-fallback
-  'oauth.authorize.loginButton': 'Sign in to TREK', // en-fallback
-  'oauth.authorize.requestLabel': 'Authorization Request', // en-fallback
-  'oauth.authorize.requestDescription': 'This application is requesting access to your TREK account.', // en-fallback
-  'oauth.authorize.trustNote': 'Only grant access to applications you trust. Your data stays on your server.', // en-fallback
-  'oauth.authorize.selectScope': 'Select at least one scope', // en-fallback
-  'oauth.authorize.approveOneScope': 'Approve ({count} scope)', // en-fallback
-  'oauth.authorize.approveManyScopes': 'Approve ({count} scopes)', // en-fallback
-  'oauth.authorize.approveAccess': 'Approve Access', // en-fallback
-  'oauth.authorize.deny': 'Deny', // en-fallback
-  'oauth.authorize.choosePermissions': 'Choose which permissions to grant', // en-fallback
-  'oauth.authorize.permissionsRequested': 'Permissions requested', // en-fallback
-  'oauth.authorize.alwaysIncluded': 'Always included', // en-fallback
-  'oauth.authorize.alwaysTool.listTrips': 'List your trips so the AI can discover trip IDs', // en-fallback
-  'oauth.authorize.alwaysTool.getTripSummary': 'Read a trip overview needed to use any other tool', // en-fallback
+  'oauth.authorize.authorizing': 'Авторизация…', // en-fallback
+  'oauth.authorize.loading': 'Загрузка…', // en-fallback
+  'oauth.authorize.errorTitle': 'Ошибка авторизации', // en-fallback
+  'oauth.authorize.loginTitle': 'Войдите, чтобы продолжить', // en-fallback
+  'oauth.authorize.loginDescription': '{client} запрашивает доступ к вашему аккаунту TREK. Сначала войдите.', // en-fallback
+  'oauth.authorize.loginButton': 'Войти в TREK', // en-fallback
+  'oauth.authorize.requestLabel': 'Запрос доступа', // en-fallback
+  'oauth.authorize.requestDescription': 'Это приложение запрашивает доступ к вашему аккаунту TREK.', // en-fallback
+  'oauth.authorize.trustNote': 'Давайте доступ только доверенным приложениям. Данные остаются на вашем сервере.', // en-fallback
+  'oauth.authorize.selectScope': 'Выберите хотя бы одно разрешение', // en-fallback
+  'oauth.authorize.approveOneScope': 'Разрешить ({count} право)', // en-fallback
+  'oauth.authorize.approveManyScopes': 'Разрешить ({count} прав)', // en-fallback
+  'oauth.authorize.approveAccess': 'Разрешить доступ', // en-fallback
+  'oauth.authorize.deny': 'Отклонить', // en-fallback
+  'oauth.authorize.choosePermissions': 'Выберите, какие права выдать', // en-fallback
+  'oauth.authorize.permissionsRequested': 'Запрашиваемые права', // en-fallback
+  'oauth.authorize.alwaysIncluded': 'Всегда включено', // en-fallback
+  'oauth.authorize.alwaysTool.listTrips': 'Список поездок, чтобы AI мог находить ID поездок', // en-fallback
+  'oauth.authorize.alwaysTool.getTripSummary': 'Обзор поездки, нужный для остальных инструментов', // en-fallback
 };
 export default oauth;
