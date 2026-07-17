@@ -1032,4 +1032,23 @@ export const inAppNotificationsApi = {
       apiClient.post(`/notifications/in-app/${id}/respond`, { response }).then(r => r.data),
 }
 
+/** Hotel comparison plans — collaborative shortlist + scoring for trip partners. */
+export const hotelsApi = {
+  listPlans: () => apiClient.get('/hotels/plans').then(r => r.data),
+  getPlan: (planId: number) => apiClient.get(`/hotels/plans/${planId}`).then(r => r.data),
+  createPlan: (data: Record<string, unknown>) => apiClient.post('/hotels/plans', data).then(r => r.data),
+  updatePlan: (planId: number, data: Record<string, unknown>) => apiClient.put(`/hotels/plans/${planId}`, data).then(r => r.data),
+  deletePlan: (planId: number) => apiClient.delete(`/hotels/plans/${planId}`).then(r => r.data),
+  listOptions: (planId: number) => apiClient.get(`/hotels/plans/${planId}/options`).then(r => r.data),
+  createOption: (planId: number, data: Record<string, unknown>) => apiClient.post(`/hotels/plans/${planId}/options`, data).then(r => r.data),
+  updateOption: (optionId: number, data: Record<string, unknown>) => apiClient.put(`/hotels/options/${optionId}`, data).then(r => r.data),
+  deleteOption: (optionId: number) => apiClient.delete(`/hotels/options/${optionId}`).then(r => r.data),
+  vote: (optionId: number, data: { score: number; comment?: string }) => apiClient.post(`/hotels/options/${optionId}/vote`, data).then(r => r.data),
+  listVotes: (optionId: number) => apiClient.get(`/hotels/options/${optionId}/votes`).then(r => r.data),
+  listMembers: (planId: number) => apiClient.get(`/hotels/plans/${planId}/members`).then(r => r.data),
+  addMember: (planId: number, data: { user_id: number; role?: string }) => apiClient.post(`/hotels/plans/${planId}/members`, data).then(r => r.data),
+  removeMember: (planId: number, userId: number) => apiClient.delete(`/hotels/plans/${planId}/members/${userId}`).then(r => r.data),
+  searchUsers: (q: string) => apiClient.get('/hotels/users/search', { params: { q } }).then(r => r.data),
+}
+
 export default apiClient

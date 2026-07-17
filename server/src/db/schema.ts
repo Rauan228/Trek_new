@@ -591,6 +591,75 @@ function createTables(db: Database.Database): void {
     );
     CREATE INDEX IF NOT EXISTS idx_ncp_user ON notification_channel_preferences(user_id);
 
+    CREATE TABLE IF NOT EXISTS hotel_plans (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      owner_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      title TEXT NOT NULL,
+      destination TEXT,
+      check_in TEXT,
+      check_out TEXT,
+      guests INTEGER NOT NULL DEFAULT 2,
+      rooms INTEGER NOT NULL DEFAULT 1,
+      budget_max REAL,
+      currency TEXT NOT NULL DEFAULT 'USD',
+      notes TEXT,
+      status TEXT NOT NULL DEFAULT 'planning',
+      trip_id INTEGER,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE TABLE IF NOT EXISTS hotel_options (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      plan_id INTEGER NOT NULL REFERENCES hotel_plans(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      city TEXT,
+      address TEXT,
+      stars INTEGER,
+      rating REAL,
+      price_per_night REAL,
+      total_price REAL,
+      currency TEXT NOT NULL DEFAULT 'USD',
+      nights INTEGER,
+      check_in TEXT,
+      check_out TEXT,
+      booking_url TEXT,
+      amenities TEXT,
+      pros TEXT,
+      cons TEXT,
+      notes TEXT,
+      score REAL,
+      status TEXT NOT NULL DEFAULT 'candidate',
+      source TEXT,
+      image_url TEXT,
+      distance_center_km REAL,
+      breakfast_included INTEGER NOT NULL DEFAULT 0,
+      free_cancellation INTEGER NOT NULL DEFAULT 0,
+      created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE TABLE IF NOT EXISTS hotel_votes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      option_id INTEGER NOT NULL REFERENCES hotel_options(id) ON DELETE CASCADE,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      score INTEGER NOT NULL,
+      comment TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+      UNIQUE(option_id, user_id)
+    );
+    CREATE TABLE IF NOT EXISTS hotel_plan_members (
+      plan_id INTEGER NOT NULL REFERENCES hotel_plans(id) ON DELETE CASCADE,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      role TEXT NOT NULL DEFAULT 'editor',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      PRIMARY KEY (plan_id, user_id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_hotel_options_plan ON hotel_options(plan_id);
+    CREATE INDEX IF NOT EXISTS idx_hotel_votes_option ON hotel_votes(option_id);
+    CREATE INDEX IF NOT EXISTS idx_hotel_plans_owner ON hotel_plans(owner_id);
+
     CREATE TABLE IF NOT EXISTS migrations (id integer PRIMARY KEY AUTOINCREMENT NOT NULL, timestamp bigint NOT NULL, name varchar NOT NULL);
   `);
 }

@@ -3,7 +3,7 @@ import { useAddonStore } from '../../store/addonStore'
 import { usePluginStore } from '../../store/pluginStore'
 import { useSettingsStore } from '../../store/settingsStore'
 import { useTranslation } from '../../i18n'
-import { LayoutGrid, CalendarDays, Globe, Compass, Bookmark, Plus, Blocks } from 'lucide-react'
+import { LayoutGrid, CalendarDays, Globe, Compass, Bookmark, Plus, Blocks, Hotel } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 const ADDON_NAV: Record<string, { icon: LucideIcon; labelKey: string }> = {
@@ -25,6 +25,8 @@ function useCreateAction(): { label: string; run: () => void } {
   const inTrip = useMatch('/trips/:id')
   const inJourney = useMatch('/journey/:id')
   const onJourneyList = useMatch('/journey')
+  const onHotelsList = useMatch('/hotels')
+  const inHotelPlan = useMatch('/hotels/:id')
 
   if (inTrip) {
     // The "+" is context-aware per active tab: Bookings → reservation,
@@ -42,6 +44,12 @@ function useCreateAction(): { label: string; run: () => void } {
   }
   if (onJourneyList) {
     return { label: t('journey.new'), run: () => navigate('/journey?create=1') }
+  }
+  if (inHotelPlan) {
+    return { label: 'Отель', run: () => navigate(`/hotels/${inHotelPlan.params.id}?create=hotel`) }
+  }
+  if (onHotelsList) {
+    return { label: 'План отелей', run: () => navigate('/hotels?create=1') }
   }
   return { label: t('dashboard.newTrip'), run: () => navigate('/dashboard?create=1') }
 }
@@ -61,6 +69,7 @@ export default function BottomNav() {
 
   const items: NavItem[] = [
     { to: '/dashboard', label: t('nav.myTrips'), icon: LayoutGrid },
+    { to: '/hotels', label: 'Отели', icon: Hotel },
     ...globalAddons.flatMap(addon => {
       const nav = ADDON_NAV[addon.id]
       return nav ? [{ to: `/${addon.id}`, label: t(nav.labelKey), icon: nav.icon }] : []

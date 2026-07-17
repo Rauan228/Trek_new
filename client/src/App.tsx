@@ -20,6 +20,7 @@ import AtlasPage from './pages/AtlasPage'
 import JourneyPage from './pages/JourneyPage'
 import JourneyDetailPage from './pages/JourneyDetailPage'
 import CollectionsPage from './pages/CollectionsPage'
+import HotelsPage from './pages/HotelsPage'
 import JourneyPublicPage from './pages/JourneyPublicPage'
 import SharedTripPage from './pages/SharedTripPage'
 import JoinTripPage from './pages/JoinTripPage'
@@ -341,6 +342,22 @@ export default function App() {
           element={
             <ProtectedRoute addonId="collections">
               <CollectionsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/hotels"
+          element={
+            <ProtectedRoute>
+              <HotelsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/hotels/:id"
+          element={
+            <ProtectedRoute>
+              <HotelsPage />
             </ProtectedRoute>
           }
         />
